@@ -1,45 +1,81 @@
-# ⏰ MedCare - Healthcare & Medication Reminder Mobile App (Frontend)
+<div align="center">
 
-[![Kotlin](https://img.shields.io/badge/Kotlin-7F52FF?style=flat&logo=kotlin&logoColor=white)](https://kotlinlang.org/)
-[![Android](https://img.shields.io/badge/Android-3DDC84?style=flat&logo=android&logoColor=white)](https://developer.android.com/)
+# 💊 MedCare
 
-MedCare is the client-side mobile application of a specialized healthcare ecosystem designed to tackle medication non-compliance among the elderly. Built with accessibility at its core, this Android application bridges high-contrast, intuitive interfaces with reactive background services to deliver real-time automated alerts and straight-forward treatment tracking for senior users and their caregivers.
+**An Android medication reminder for elderly users: schedule doses, get alarms that ring even on the lock screen, and track weekly adherence and pill stock.**
 
-*Companion Backend Repository:* [MedCare Backend](https://github.com/WesleyGoey/MedCare_Backend.git)
+![Kotlin](https://img.shields.io/badge/kotlin-%237F52FF.svg?style=flat&logo=kotlin&logoColor=white)
+![Jetpack Compose](https://img.shields.io/badge/Jetpack%20Compose-4285F4?style=flat&logo=jetpackcompose&logoColor=white)
+![Android](https://img.shields.io/badge/Android-3DDC84?style=flat&logo=android&logoColor=white)
 
----
+</div>
 
-## 📌 Project Context & Metadata
+> Visual Programming final project (Semester 3) at **Universitas Ciputra Surabaya** · Sep 2025 – Jan 2026 · Team of 3
+>
+> Backend API: **[MedCare_Backend](https://github.com/WesleyGoey/MedCare_Backend)**
 
-| Attribute | Details |
-| :--- | :--- |
-| 🎓 Institution | Universitas Ciputra Surabaya |
-| 🚀 Academic Timeline | Semester 3 - Visual Programming Final Project |
-| 📅 Development Period | September 2025 – January 2026 |
-| 👥 Team Size | 3 Developers |
-| 💻 Platform | Mobile (Android Native) |
+## Overview
 
----
+Older adults who take several medicines a day easily miss a dose or run out of pills. MedCare lets them register their medicines, set reminder times, and confirm each dose from an alarm. The app then shows how consistent they were this week and warns them before a medicine runs out.
 
-## 🚀 Technical Features & Architecture
+## Features
 
-### 🧠 MVVM Architecture & Data Flow
-- Reactive UI Pattern: Implemented Model-View-ViewModel (MVVM) architecture to cleanly separate UI presentation from business logic, ensuring a stable and testable frontend state.
-- API Consumption Layer: Built structured data channels utilizing Repositories and Data Transfer Objects (DTOs) to establish clean, asynchronous communication with the remote RESTful backend.
+- **Home**: today's schedule, the next dose, and low-stock warnings ("Only 3 pills left")
+- **Medicines**: add, edit, and delete medicines with type, dosage, stock, minimum stock, and notes
+- **Reminders**: one schedule can have several times a day, starting from a chosen date
+- **Alarms**: exact alarms that work in Doze mode, a full-screen alarm over the lock screen with the alarm sound, a notification with a **Taken** action, and automatic rescheduling after the phone restarts
+- **Dose history**: mark as taken, undo, or skip; weekly compliance (Mon–Sun) and recent activity
+- **Account**: register, log in, edit profile, alarm and notification settings
 
-### 🔔 High-Accessibility & Reminder Logic
-- Automated Reminder Engine: Engineered a high-priority system notification and device alarm listener to guarantee that time-critical alerts trigger reliably on the user's device, even when the application runs in the background.
-- Senior-Centric UX Design: Programmed clear layouts, readable typographies, and simplified input interactions tailored to reduce cognitive load and simplify complex schedule viewing.
+## Tech Stack
 
-### 📈 Treatment Progress & Tracking
-- Dynamic Adherence Dashboard: Developed an intuitive tracking calendar and history log interface that visualizes daily medication intake, empowering caregivers to easily monitor patient compliance trends.
-- Medication CRUD UI: Constructed interactive entry interfaces to smoothly manage and synchronize custom medicine catalog settings with database entities.
+| | |
+| --- | --- |
+| Language | Kotlin |
+| UI | Jetpack Compose, Material 3, Navigation Compose |
+| Architecture | MVVM with repositories and a manual DI container |
+| Networking | Retrofit, OkHttp, Gson |
+| Storage | SharedPreferences (session token) |
+| Background | AlarmManager, BroadcastReceivers, notifications |
+| Min / target SDK | 28 (Android 9) / 36 |
 
----
+## Architecture
 
-## 💻 Tech Stack
+```text
+app/src/main/java/com/wesley/medcare/
+├── ui/
+│   ├── view/        # Compose screens: Home, Medicine, Schedule, History, Profile, Login/Register
+│   ├── viewmodel/   # State and business logic per feature
+│   ├── route/       # Navigation graph
+│   └── theme/       # Colors and typography
+└── data/
+    ├── service/     # Retrofit API interfaces
+    ├── repository/  # Data access used by the ViewModels
+    ├── dto/         # API request and response models
+    ├── alarm/       # Alarm scheduling, notifications, boot and action receivers
+    └── container/   # AppContainer: Retrofit setup and dependencies
+```
 
-- Language: Kotlin
-- Architecture: MVVM (Model-View-ViewModel)
-- Network Client: Retrofit / HTTP Client Wrapper
-- Interface: Android Native UI Framework
+## Getting Started
+
+Requires Android Studio and a running [MedCare_Backend](https://github.com/WesleyGoey/MedCare_Backend).
+
+1. Clone and open the project in Android Studio:
+   ```bash
+   git clone https://github.com/WesleyGoey/MedCare_Frontend.git
+   ```
+2. Point the app to your backend in `data/container/AppContainer.kt`:
+   ```kotlin
+   const val ROOT_URL = "http://10.0.2.2:3000" // Android emulator → backend on your computer
+   ```
+   On a physical device, use your computer's local IP address instead.
+3. Sync Gradle and run the app on a device or emulator with Android 9 or newer.
+4. Allow notifications (and exact alarms on Android 12+) so reminders can ring on time.
+
+## Team
+
+| Member | Contributions |
+| --- | --- |
+| [@WesleyGoey](https://github.com/WesleyGoey) | Medicine screens, ViewModels and repositories, navigation, DI container, alarm notifications, register and profile screens |
+| [@nikiwoi](https://github.com/nikiwoi) | Schedule and reminder screens, API models |
+| [@FnJy-82](https://github.com/FnJy-82) | History screen and its ViewModel |
