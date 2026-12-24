@@ -10,7 +10,7 @@
 
 </div>
 
-> Visual Programming final project (Semester 3) at **Universitas Ciputra Surabaya** · Sep 2025 – Jan 2026 · Team of 3
+> Visual Programming final project (Semester 3) at **Universitas Ciputra Surabaya** · Nov 2025 – Jan 2026 · Team of 3
 >
 > Backend API: **[MedCare_Backend](https://github.com/WesleyGoey/MedCare_Backend)**
 
